@@ -5,6 +5,8 @@ from enum import Enum
 
 import httpx
 
+from promo.errors import ServiceError
+
 
 @dataclass(frozen=True)
 class OrderPricing:
@@ -20,11 +22,10 @@ class PricingFailure(str, Enum):
     CONTRACT_VIOLATION = "PRICING_CONTRACT_VIOLATION"
 
 
-class PricingError(Exception):
-    def __init__(self, failure: PricingFailure, message: str):
-        super().__init__(message)
-        self.failure = failure
-        self.message = message
+class PricingError(ServiceError):
+    @property
+    def failure(self) -> PricingFailure:
+        return self.code
 
 
 AMOUNT = re.compile(r"^\d+(\.\d{1,2})?$")

@@ -3,6 +3,8 @@ from datetime import datetime
 from decimal import ROUND_HALF_UP, Decimal
 from enum import Enum
 
+from promo.errors import ServiceError
+
 
 KOPECK = Decimal("0.01")
 
@@ -26,11 +28,10 @@ class Reason(str, Enum):
     INCOMPATIBLE = "PROMO_INCOMPATIBLE_WITH_DISCOUNT"
 
 
-class PromoError(Exception):
-    def __init__(self, reason: Reason, message: str):
-        super().__init__(message)
-        self.reason = reason
-        self.message = message
+class PromoError(ServiceError):
+    @property
+    def reason(self) -> Reason:
+        return self.code
 
 
 @dataclass(frozen=True)

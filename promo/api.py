@@ -2,8 +2,9 @@ from fastapi import FastAPI, HTTPException
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel, Field
 
-from promo.domain import PromoError, Reason
-from promo.pricing import PricingError, PricingFailure
+from promo.domain import Reason
+from promo.errors import ServiceError
+from promo.pricing import PricingFailure
 from promo.service import PromoService
 
 STATUS = {
@@ -29,13 +30,9 @@ def create_app(service: PromoService) -> FastAPI:
     # Встроенная OpenTelemetry-телеметрия FastAPI сервису не нужна.
     app = FastAPI(title="Promo service", telemetry={"tracing": False, "metrics": False, "logs": False})
 
-    @app.exception_handler(PromoError)
-    def promo_error(_, e: PromoError):
-        return JSONResponse(status_code=STATUS[e.reason], content={"error": e.reason.value, "message": e.message})
-
-    @app.exception_handler(PricingError)
-    def pricing_error(_, e: PricingError):
-        return JSONResponse(status_code=STATUS[e.failure], content={"error": e.failure.value, "message": e.message})
+    @app.exception_handler(ServiceError)
+    def service_error(_, e: ServiceError):
+        return JSONResponse(status_code=STATUS[e.code], content={"error": e.code.value, "message": e.message})
 
     @app.post("/api/v1/promocodes/apply")
     def apply(req: ApplyRequest):
