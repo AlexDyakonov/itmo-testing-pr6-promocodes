@@ -83,9 +83,9 @@ PRICING_URL=http://localhost:8081 PROMOS_FILE=data/promos.example.json uvicorn p
 
 | PR | Ветка | Что вошло |
 | --- | --- | --- |
-| #1 | `feature/discount-calculation` | Расчёт процентной и фиксированной скидки, период действия, минимальная сумма |
-| #2 | `feature/usage-limits` | Общий лимит, «один раз на пользователя», несовместимость, сервис и хранилище |
-| #3 | `feature/pricing-contract-and-api` | Контракт и клиент Pricing Service, HTTP API, системные тесты, README, CI |
+| [#1](https://github.com/AlexDyakonov/itmo-testing-pr6-promocodes/pull/1) | `feature/discount-calculation` | Расчёт процентной и фиксированной скидки, период действия, минимальная сумма |
+| [#2](https://github.com/AlexDyakonov/itmo-testing-pr6-promocodes/pull/2) | `feature/usage-limits` | Общий лимит, «один раз на пользователя», несовместимость, сервис и хранилище |
+| [#3](https://github.com/AlexDyakonov/itmo-testing-pr6-promocodes/pull/3) | `feature/pricing-contract-and-api` | Контракт и клиент Pricing Service, HTTP API, системные тесты, README, CI |
 
 ## TDD-коммиты
 
