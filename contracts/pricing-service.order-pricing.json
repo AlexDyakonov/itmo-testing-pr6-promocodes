@@ -1,0 +1,33 @@
+{
+  "consumer": "promo-service",
+  "provider": "pricing-service",
+  "description": "Получение текущей стоимости заказа и уже применённых скидок",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/orders/o-1001/pricing",
+    "headers": {"Accept": "application/json"}
+  },
+  "response": {
+    "status": 200,
+    "headers": {"Content-Type": "application/json"},
+    "body": {
+      "orderId": "o-1001",
+      "currency": "RUB",
+      "currentAmount": "2499.90",
+      "appliedDiscounts": [
+        {"code": "LOYALTY5", "type": "PERCENT"}
+      ]
+    }
+  },
+  "rules": {
+    "orderId": "строка, совпадает с запрошенным идентификатором",
+    "currency": "строка, только RUB",
+    "currentAmount": "строка с десятичным числом >= 0, не более двух знаков после точки",
+    "appliedDiscounts": "массив (может быть пустым); элемент — объект с непустым строковым code"
+  },
+  "errors": {
+    "404": "заказ не найден -> ORDER_NOT_FOUND",
+    "5xx или таймаут": "сервис недоступен -> PRICING_UNAVAILABLE",
+    "нарушение правил тела ответа": "PRICING_CONTRACT_VIOLATION"
+  }
+}

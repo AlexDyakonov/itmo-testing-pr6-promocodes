@@ -1,0 +1,8 @@
+[
+  {"code": "WINTER10", "type": "PERCENT", "value": "10",
+   "validFrom": "2026-12-01T00:00:00+03:00", "validTo": "2027-02-28T23:59:59+03:00", "minOrderAmount": "1000.00"},
+  {"code": "MINUS500", "type": "FIXED", "value": "500",
+   "validFrom": "2026-12-01T00:00:00+03:00", "validTo": "2026-12-31T23:59:59+03:00", "totalLimit": 100, "oncePerUser": true},
+  {"code": "SOLO20", "type": "PERCENT", "value": "20",
+   "validFrom": "2026-12-01T00:00:00+03:00", "validTo": "2026-12-31T23:59:59+03:00", "exclusive": true}
+]
