@@ -4,6 +4,14 @@ from decimal import ROUND_HALF_UP, Decimal
 from enum import Enum
 
 
+KOPECK = Decimal("0.01")
+
+
+def money(value: Decimal) -> Decimal:
+    """Денежная сумма с точностью до копейки, округление половины вверх."""
+    return Decimal(value).quantize(KOPECK, rounding=ROUND_HALF_UP)
+
+
 class DiscountType(str, Enum):
     PERCENT = "PERCENT"
     FIXED = "FIXED"
@@ -27,13 +35,13 @@ class Quote:
 
 def calculate_discount(promo: PromoCode, current_amount: Decimal) -> Decimal:
     if promo.discount_type == DiscountType.PERCENT:
-        discount = current_amount * promo.value / Decimal(100)
-        discount = discount.quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)
+        discount = money(current_amount * promo.value / Decimal(100))
     else:
-        discount = promo.value
-    return min(discount, current_amount)
+        discount = money(promo.value)
+    return min(discount, money(current_amount))
 
 
 def quote(promo: PromoCode, current_amount: Decimal) -> Quote:
-    discount = calculate_discount(promo, current_amount)
-    return Quote(current_amount, discount, current_amount - discount)
+    original = money(current_amount)
+    discount = calculate_discount(promo, original)
+    return Quote(original, discount, original - discount)
