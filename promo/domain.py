@@ -18,6 +18,7 @@ class DiscountType(str, Enum):
 
 
 class Reason(str, Enum):
+    NOT_FOUND = "PROMO_NOT_FOUND"
     NOT_ACTIVE = "PROMO_NOT_ACTIVE"
     BELOW_MIN_AMOUNT = "ORDER_BELOW_MIN_AMOUNT"
     LIMIT_EXHAUSTED = "PROMO_LIMIT_EXHAUSTED"
